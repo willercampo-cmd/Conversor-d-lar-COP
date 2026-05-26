@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor Dólar COP</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="header">
+      <div class="header-icon">$</div>
+      <div class="header-text">
+        <h1>Conversor USD → COP</h1>
+        <p>Powered by DolarAPI.com</p>
+      </div>
+      <button class="btn-refresh" onclick="fetchRate()" title="Actualizar tasa">
+        <span class="refresh-icon" id="refresh-icon">↻</span> Actualizar
+      </button>
+    </div>
+
+    <div class="rate-card" id="rate-card">
+      <p class="label">Tasa actual</p>
+      <div class="value-row">
+        <span class="value" id="rate-value">—</span>
+        <span class="unit">COP / USD</span>
+      </div>
+      <p class="date">🕐 Actualizado: <span id="rate-date">—</span></p>
+    </div>
+
+    <div class="error-card" id="error-card">
+      <p id="error-msg">Error al cargar la tasa.</p>
+    </div>
+
+    <div class="converter">
+      <div class="field">
+        <label for="usd-input">💵 Monto en USD</label>
+        <input
+          type="number"
+          id="usd-input"
+          min="0"
+          step="any"
+          placeholder="Ej: 100"
+          oninput="convert()"
+        />
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">⇅</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="field">
+        <label>🇨🇴 Resultado en COP</label>
+        <div class="result-box" id="cop-result">—</div>
+      </div>
+    </div>
+
+    <p class="footer">
+      Fuente: <a href="https://co.dolarapi.com" target="_blank" rel="noopener">dolarapi.com</a>
+    </p>
+
+  </div>
+
+  <script src="js/javaScript.js"></script>
+</body>
+</html>
